@@ -1,0 +1,232 @@
+/* ============================================================
+   SNEAKER SHOP — Icon System
+   Uses Font Awesome 6 Free (CDN loaded in header)
+   ============================================================ */
+
+/* ---- FEATURE ICONS (features bar) ---- */
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(255, 60, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.feature-icon i {
+    font-size: 22px;
+    color: var(--primary);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.feature-item:hover .feature-icon {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+.feature-item:hover .feature-icon i {
+    color: #ffffff;
+    transform: scale(1.15);
+}
+
+/* Dark mode feature icons */
+html.dark-mode .feature-icon {
+    background: rgba(255, 60, 0, 0.12);
+}
+html.dark-mode .feature-item:hover .feature-icon {
+    background: var(--primary);
+}
+
+/* ---- CATEGORY CARD ICONS ---- */
+.category-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    transition: all 0.35s ease;
+    position: relative;
+}
+.category-icon i {
+    font-size: 26px;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.3s ease, transform 0.35s ease;
+}
+.category-card:hover .category-icon {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 8px 24px rgba(255, 60, 0, 0.4);
+}
+.category-card:hover .category-icon i {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* ---- PRODUCT ACTION BUTTONS (quick view etc.) ---- */
+.product-action-btn i {
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* ---- CART / CHECKOUT PAYMENT ICONS ---- */
+.payment-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+.payment-icons i {
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.45);
+    transition: color 0.2s ease;
+}
+.payment-icons i:hover { color: rgba(255, 255, 255, 0.8); }
+
+/* ---- SOCIAL ICONS (footer) ---- */
+.footer-socials a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    color: rgba(255, 255, 255, 0.6);
+}
+.footer-socials a i {
+    font-size: 15px;
+    transition: transform 0.25s ease;
+}
+.footer-socials a:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+.footer-socials a:hover i { transform: scale(1.15); }
+
+/* ---- ADMIN SIDEBAR NAV ICONS ---- */
+.admin-nav a .nav-icon {
+    width: 20px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.admin-nav a .nav-icon i {
+    font-size: 15px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.admin-nav a:hover .nav-icon i,
+.admin-nav a.active .nav-icon i {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* ---- ADMIN STAT CARD ICONS ---- */
+.stat-icon i {
+    font-size: 22px;
+}
+
+/* ---- ADMIN BUTTON ICONS ---- */
+.btn-admin-primary i,
+.btn-sm i {
+    font-size: 12px;
+}
+
+/* ---- DARK/LIGHT THEME TOGGLE ICONS ---- */
+.theme-toggle-btn i {
+    font-size: 16px;
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+/* Light mode: show moon, hide sun */
+.theme-toggle-btn .fa-moon   { opacity: 1; transform: scale(1) rotate(0deg); }
+.theme-toggle-btn .fa-sun    { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+/* Dark mode: show sun, hide moon */
+html.dark-mode .theme-toggle-btn .fa-moon { opacity: 0; transform: scale(0.5) rotate(90deg); }
+html.dark-mode .theme-toggle-btn .fa-sun  { opacity: 1; transform: scale(1) rotate(0deg); }
+
+/* ---- EMPTY STATE ICONS ---- */
+.empty-state-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--off-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    transition: background 0.3s ease;
+}
+html.dark-mode .empty-state-icon { background: var(--bg2, #1a1a1a); }
+.empty-state-icon i {
+    font-size: 32px;
+    color: var(--light-mid);
+}
+
+/* ---- BREADCRUMB SEPARATOR ---- */
+.breadcrumb i {
+    font-size: 10px;
+    opacity: 0.5;
+    margin: 0 4px;
+}
+
+/* ---- NAV CART ICON ---- */
+.nav-cart-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.nav-cart-icon i { font-size: 16px; }
+
+/* ---- CHECKOUT SECURE BADGE ---- */
+.secure-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    justify-content: center;
+    margin-top: 16px;
+}
+.secure-badge i { font-size: 14px; color: rgba(255, 255, 255, 0.4); }
+
+/* ---- DEMO PAYMENT BADGE ---- */
+.demo-payment-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--mid);
+    margin-top: 6px;
+}
+.demo-payment-note i { font-size: 13px; color: var(--primary); }
+
+/* ---- ALERT ICONS ---- */
+.alert i { font-size: 15px; flex-shrink: 0; }
+
+/* ---- HOVER ANIMATION POLISH ---- */
+@keyframes icon-pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.2); }
+    100% { transform: scale(1.1); }
+}
+.feature-item:hover .feature-icon i { animation: icon-pop 0.3s ease forwards; }
+
+/* ---- REMOVE OLD EMOJI SIZING ---- */
+/* Override any lingering emoji font-size rules */
+.feature-icon:not(:has(i)),
+.category-icon:not(:has(i)),
+.cart-empty-icon,
+.empty-icon {
+    font-size: 0 !important;
+}

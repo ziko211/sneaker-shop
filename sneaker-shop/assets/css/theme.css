@@ -1,0 +1,842 @@
+/* ============================================================
+   SNEAKER SHOP — Dark Mode & Language Switcher Styles
+   Add to end of style.css  (or keep as separate file)
+   ============================================================ */
+
+/* ---- SMOOTH THEME TRANSITION ---- */
+*,
+*::before,
+*::after {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+/* Don't animate transform-dependent things (breaks hover) */
+.product-card,
+.stat-card,
+.category-card,
+.btn-primary,
+.btn-secondary,
+.btn-add-cart,
+.btn-form,
+.btn-checkout,
+.btn-white,
+.nav-btn {
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+/* ============================================================
+   DARK MODE — CSS CUSTOM PROPERTIES OVERRIDE
+   Applied via class="dark-mode" on <html> element
+   ============================================================ */
+html.dark-mode {
+    --white:     #0f0f0f;
+    --off-white: #1a1a1a;
+    --dark:      #f0f0f0;
+    --dark-2:    #e0e0e0;
+    --dark-3:    #cccccc;
+    --mid:       #aaaaaa;
+    --border:    #2e2e2e;
+}
+
+/* ---- BODY ---- */
+html.dark-mode body {
+    background: #0f0f0f;
+    color: #f0f0f0;
+}
+
+/* ---- TOP BAR ---- */
+html.dark-mode .top-bar {
+    background: #050505;
+}
+
+/* ---- MAIN HEADER ---- */
+html.dark-mode .main-header {
+    background: #141414;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+html.dark-mode .logo {
+    color: #f0f0f0;
+}
+html.dark-mode .main-nav a {
+    color: #d0d0d0;
+}
+html.dark-mode .main-nav a:hover,
+html.dark-mode .main-nav a.active {
+    color: var(--primary);
+}
+html.dark-mode .nav-toggle span {
+    background: #f0f0f0;
+}
+
+/* Mobile nav dropdown */
+@media (max-width: 640px) {
+    html.dark-mode .main-nav {
+        background: #141414;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+}
+
+/* ---- SECTIONS & CARDS ---- */
+html.dark-mode .section-alt {
+    background: #141414;
+}
+html.dark-mode .section-title {
+    color: #f0f0f0;
+}
+html.dark-mode .section-subtitle {
+    color: #999;
+}
+
+/* ---- PRODUCT CARDS ---- */
+html.dark-mode .product-card {
+    background: #1c1c1c;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+html.dark-mode .product-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+html.dark-mode .product-card-img {
+    background: #252525;
+}
+html.dark-mode .product-name {
+    color: #f0f0f0;
+}
+html.dark-mode .product-price {
+    color: #f0f0f0;
+}
+html.dark-mode .btn-add-cart {
+    background: #2a2a2a;
+    color: #f0f0f0;
+}
+html.dark-mode .btn-add-cart:hover {
+    background: var(--primary);
+    color: white;
+}
+html.dark-mode .product-action-btn {
+    background: #2a2a2a;
+    color: #f0f0f0;
+}
+
+/* ---- CATEGORY CARDS ---- */
+html.dark-mode .category-card {
+    background: #1c1c1c;
+    border: 1px solid #2a2a2a;
+}
+
+/* ---- FEATURES BAR ---- */
+html.dark-mode .features-bar {
+    border-top-color: #2a2a2a;
+    border-bottom-color: #2a2a2a;
+}
+html.dark-mode .feature-text h4 {
+    color: #f0f0f0;
+}
+html.dark-mode .feature-text p {
+    color: #888;
+}
+
+/* ---- SHOP PAGE ---- */
+html.dark-mode .shop-sidebar {
+    color: #f0f0f0;
+}
+html.dark-mode .filter-title {
+    color: #f0f0f0;
+}
+html.dark-mode .filter-item label {
+    color: #ccc;
+}
+html.dark-mode .sort-select {
+    background: #1c1c1c;
+    color: #f0f0f0;
+    border-color: #2e2e2e;
+}
+html.dark-mode .product-count {
+    color: #999;
+}
+html.dark-mode .shop-toolbar {
+    border-bottom-color: #2e2e2e;
+}
+
+/* ---- PRODUCT DETAIL ---- */
+html.dark-mode .product-detail-name {
+    color: #f0f0f0;
+}
+html.dark-mode .product-detail-desc {
+    color: #999;
+}
+html.dark-mode .product-detail-divider {
+    background: #2e2e2e;
+}
+html.dark-mode .qty-btn {
+    background: #1c1c1c;
+    border-color: #2e2e2e;
+    color: #f0f0f0;
+}
+html.dark-mode .qty-input {
+    background: #0f0f0f;
+    border-color: #2e2e2e;
+    color: #f0f0f0;
+}
+html.dark-mode .btn-add-cart-lg {
+    background: #2a2a2a;
+    border-color: #2a2a2a;
+    color: #f0f0f0;
+}
+html.dark-mode .btn-add-cart-lg:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ---- CART PAGE ---- */
+html.dark-mode .cart-table-wrapper {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+html.dark-mode .cart-table {
+    background: #1c1c1c;
+}
+html.dark-mode .cart-table th {
+    background: #0f0f0f;
+}
+html.dark-mode .cart-table td {
+    border-bottom-color: #2a2a2a;
+    color: #e0e0e0;
+}
+html.dark-mode .cart-table tr:hover td {
+    background: #252525;
+}
+html.dark-mode .cart-item-name {
+    color: #f0f0f0;
+}
+html.dark-mode .cart-qty-input {
+    background: #0f0f0f;
+    border-color: #2e2e2e;
+    color: #f0f0f0;
+}
+html.dark-mode .cart-update-btn {
+    background: #2a2a2a;
+    color: #f0f0f0;
+}
+html.dark-mode .cart-update-btn:hover {
+    background: var(--primary);
+}
+
+/* ---- CHECKOUT PAGE ---- */
+html.dark-mode .checkout-card {
+    background: #1c1c1c;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+html.dark-mode .checkout-card h3 {
+    color: #f0f0f0;
+    border-bottom-color: var(--primary);
+}
+html.dark-mode .order-review-name {
+    color: #f0f0f0;
+}
+html.dark-mode .order-review-item {
+    border-bottom-color: #2a2a2a;
+}
+
+/* ---- AUTH PAGES ---- */
+html.dark-mode .auth-page {
+    background: #0a0a0a;
+}
+html.dark-mode .auth-card {
+    background: #1c1c1c;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+}
+html.dark-mode .auth-title {
+    color: #f0f0f0;
+}
+html.dark-mode .auth-subtitle {
+    color: #888;
+}
+html.dark-mode .form-group label {
+    color: #ccc;
+}
+html.dark-mode .form-group input,
+html.dark-mode .form-group textarea,
+html.dark-mode .form-group select {
+    background: #111;
+    border-color: #2e2e2e;
+    color: #f0f0f0;
+}
+html.dark-mode .form-group input::placeholder,
+html.dark-mode .form-group textarea::placeholder {
+    color: #555;
+}
+html.dark-mode .form-group input:focus,
+html.dark-mode .form-group textarea:focus,
+html.dark-mode .form-group select:focus {
+    border-color: var(--primary);
+    background: #1a1a1a;
+    box-shadow: 0 0 0 3px rgba(255,60,0,0.15);
+}
+html.dark-mode .auth-link {
+    color: #888;
+}
+
+/* ---- ALERTS ---- */
+html.dark-mode .alert-error {
+    background: #2a1010;
+    border-color: #5a2020;
+    color: #ff6b6b;
+}
+html.dark-mode .alert-success {
+    background: #0f2a1a;
+    border-color: #1a4a2a;
+    color: #6bffa0;
+}
+html.dark-mode .alert-info {
+    background: #0f1e2a;
+    border-color: #1a3a5a;
+    color: #6bb5ff;
+}
+
+/* ---- PAGE HEADERS ---- */
+html.dark-mode .page-header {
+    background: #050505;
+}
+
+/* ---- SECTION LABEL ---- */
+html.dark-mode .section-label {
+    color: var(--primary);
+}
+
+/* ---- SHOP HEADER ---- */
+html.dark-mode .shop-header {
+    background: #050505;
+}
+
+/* ---- SEARCH INPUT IN SHOP ---- */
+html.dark-mode .shop-header input[type="text"] {
+    background: rgba(255,255,255,0.07) !important;
+    border-color: rgba(255,255,255,0.15) !important;
+    color: white !important;
+}
+
+/* ---- FILTER PRICE RANGE ---- */
+html.dark-mode .price-display {
+    color: var(--primary);
+}
+html.dark-mode .filter-block button {
+    background: #2a2a2a;
+    color: #f0f0f0;
+}
+
+/* ============================================================
+   DARK MODE TOGGLE BUTTON
+   ============================================================ */
+.theme-toggle-btn {
+    background: none;
+    border: 1.5px solid transparent;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--dark);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.3s ease;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+.theme-toggle-btn:hover {
+    background: rgba(255, 60, 0, 0.1);
+    border-color: var(--primary);
+    transform: rotate(15deg);
+}
+html.dark-mode .theme-toggle-btn {
+    color: #f0f0f0;
+    border-color: transparent;
+}
+html.dark-mode .theme-toggle-btn:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.3);
+}
+.theme-toggle-btn .icon-sun,
+.theme-toggle-btn .icon-moon {
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+    line-height: 1;
+}
+/* Light mode → show moon, hide sun */
+.theme-toggle-btn .icon-sun  { opacity: 0; transform: scale(0.5) rotate(-90deg); }
+.theme-toggle-btn .icon-moon { opacity: 1; transform: scale(1)   rotate(0deg); }
+/* Dark mode → show sun, hide moon */
+html.dark-mode .theme-toggle-btn .icon-sun  { opacity: 1; transform: scale(1)   rotate(0deg); }
+html.dark-mode .theme-toggle-btn .icon-moon { opacity: 0; transform: scale(0.5) rotate(90deg); }
+
+/* ============================================================
+   LANGUAGE SWITCHER
+   ============================================================ */
+.lang-switcher {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.lang-switcher-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px 5px 8px;
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+.lang-switcher-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+html.dark-mode .lang-switcher-btn {
+    border-color: #2e2e2e;
+    color: #d0d0d0;
+}
+html.dark-mode .lang-switcher-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.lang-flag { font-size: 16px; line-height: 1; }
+.lang-chevron {
+    font-size: 9px;
+    margin-left: 2px;
+    transition: transform 0.25s ease;
+    opacity: 0.6;
+}
+.lang-switcher.open .lang-chevron { transform: rotate(180deg); }
+
+/* Dropdown panel */
+.lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+    min-width: 160px;
+    overflow: hidden;
+    z-index: 200;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+html.dark-mode .lang-dropdown {
+    background: #1c1c1c;
+    border-color: #2e2e2e;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.lang-switcher.open .lang-dropdown {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+.lang-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    border: none;
+    width: 100%;
+    background: none;
+    text-align: left;
+}
+html.dark-mode .lang-option {
+    color: #d0d0d0;
+}
+.lang-option:hover {
+    background: var(--off-white);
+}
+html.dark-mode .lang-option:hover {
+    background: #252525;
+}
+.lang-option.active {
+    background: rgba(255,60,0,0.07);
+    color: var(--primary);
+    font-weight: 700;
+}
+html.dark-mode .lang-option.active {
+    background: rgba(255,60,0,0.12);
+}
+.lang-option-flag { font-size: 18px; }
+.lang-option-check {
+    margin-left: auto;
+    color: var(--primary);
+    font-size: 13px;
+    opacity: 0;
+}
+.lang-option.active .lang-option-check { opacity: 1; }
+
+/* Separator between nav items and controls */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+}
+html.dark-mode .nav-controls {
+    border-left-color: #2e2e2e;
+}
+
+/* Keep controls visible even when nav is collapsed on mobile */
+@media (max-width: 640px) {
+    .nav-controls {
+        border-left: none;
+        padding-left: 0;
+        margin-left: 0;
+    }
+    /* On mobile the controls live inside the mobile row */
+    .header-inner {
+        flex-wrap: wrap;
+    }
+    .header-controls-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+/* ============================================================
+   ADMIN PANEL — DARK MODE OVERRIDES
+   ============================================================ */
+
+html.dark-mode .admin-body {
+    background: #0a0a0a;
+}
+html.dark-mode .admin-wrapper {
+    background: #0a0a0a;
+}
+html.dark-mode .admin-main {
+    background: #0a0a0a;
+}
+
+/* Topbar */
+html.dark-mode .admin-topbar {
+    background: #141414;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.5);
+    color: #f0f0f0;
+}
+html.dark-mode .admin-topbar-title {
+    color: #f0f0f0;
+}
+html.dark-mode .admin-user-name {
+    color: #d0d0d0;
+}
+html.dark-mode .admin-user a {
+    color: #888;
+}
+html.dark-mode .admin-user a:hover {
+    color: var(--primary);
+}
+
+/* Content area */
+html.dark-mode .admin-content {
+    background: #0a0a0a;
+}
+
+/* Cards */
+html.dark-mode .admin-card {
+    background: #1a1a1a;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.4);
+}
+html.dark-mode .admin-card-header {
+    border-bottom-color: #2a2a2a;
+}
+html.dark-mode .admin-card-title {
+    color: #f0f0f0;
+}
+html.dark-mode .admin-card-body {
+    color: #d0d0d0;
+}
+
+/* Tables */
+html.dark-mode .admin-table th {
+    color: #888;
+    border-bottom-color: #2a2a2a;
+}
+html.dark-mode .admin-table td {
+    border-bottom-color: #222;
+    color: #d0d0d0;
+}
+html.dark-mode .admin-table tr:hover td {
+    background: #212121;
+}
+
+/* Stat cards */
+html.dark-mode .stat-card {
+    background: #1a1a1a;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.4);
+}
+html.dark-mode .stat-num {
+    color: #f0f0f0;
+}
+html.dark-mode .stat-label {
+    color: #888;
+}
+html.dark-mode .stat-icon.dark {
+    background: rgba(255,255,255,0.08);
+    color: #ccc;
+}
+
+/* Admin forms */
+html.dark-mode .admin-form label {
+    color: #ccc;
+}
+html.dark-mode .admin-form input,
+html.dark-mode .admin-form textarea,
+html.dark-mode .admin-form select {
+    background: #111;
+    border-color: #2e2e2e;
+    color: #f0f0f0;
+}
+html.dark-mode .admin-form input:focus,
+html.dark-mode .admin-form textarea:focus,
+html.dark-mode .admin-form select:focus {
+    border-color: var(--primary);
+    background: #1a1a1a;
+    box-shadow: 0 0 0 3px rgba(255,60,0,0.12);
+}
+
+/* Buttons */
+html.dark-mode .btn-sm-view {
+    background: #222;
+    color: #d0d0d0;
+    border-color: #333;
+}
+html.dark-mode .btn-sm-view:hover {
+    background: #f0f0f0;
+    color: var(--dark);
+}
+html.dark-mode .btn-sm-edit {
+    background: #2a2a2a;
+    color: #f0f0f0;
+}
+html.dark-mode .btn-sm-delete {
+    background: rgba(255,60,0,0.1);
+    border-color: rgba(255,60,0,0.3);
+    color: #ff6b6b;
+}
+
+/* Status badges in dark mode — slightly brighter */
+html.dark-mode .status-pending    { background: #2a2010; color: #f5c842; }
+html.dark-mode .status-processing { background: #102030; color: #6bb5ff; }
+html.dark-mode .status-shipped    { background: #102018; color: #6bffa0; }
+html.dark-mode .status-delivered  { background: #102018; color: #6bffa0; }
+html.dark-mode .status-cancelled  { background: #2a1010; color: #ff6b6b; }
+
+/* Order/product detail panels */
+html.dark-mode [style*="background:var(--off-white)"],
+html.dark-mode [style*="background: var(--off-white)"] {
+    background: #1a1a1a !important;
+}
+
+/* Admin login card */
+html.dark-mode .admin-login-page {
+    background: #050505;
+}
+html.dark-mode .admin-login-card {
+    background: #1a1a1a;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+}
+html.dark-mode .admin-login-card h2 {
+    color: #f0f0f0;
+}
+html.dark-mode .admin-login-card p {
+    color: #888;
+}
+html.dark-mode .admin-login-card [style*="background:var(--off-white)"] {
+    background: #111 !important;
+    color: #666;
+}
+
+/* Admin sidebar logo — always white since sidebar is always dark */
+.admin-sidebar .logo {
+    color: white;
+}
+
+/* Sidebar — keep dark regardless of theme variable override */
+html.dark-mode .admin-sidebar {
+    background: #111111;
+    color: white;
+}
+html.dark-mode .admin-logo {
+    border-bottom-color: rgba(255,255,255,0.08);
+}
+html.dark-mode .admin-logo .logo {
+    color: #f0f0f0;
+}
+html.dark-mode .admin-nav a {
+    color: rgba(255,255,255,0.6);
+}
+html.dark-mode .admin-nav a:hover,
+html.dark-mode .admin-nav a.active {
+    color: white;
+    background: rgba(255,255,255,0.06);
+    border-left-color: var(--primary);
+}
+
+/* Nav section labels in sidebar */
+html.dark-mode .admin-nav-section {
+    color: rgba(255,255,255,0.2);
+}
+
+/* Inline style overrides for order-detail and checkout panels */
+html.dark-mode .checkout-card,
+html.dark-mode [class*="checkout"] {
+    background: #1a1a1a;
+}
+
+/* Quick action buttons inside admin dashboard */
+html.dark-mode .btn-admin-primary[style*="background:var(--off-white)"],
+html.dark-mode .btn-admin-primary[style*="background: var(--off-white)"] {
+    background: #2a2a2a !important;
+    color: #f0f0f0 !important;
+}
+
+/* Form select dropdowns in filter bars */
+html.dark-mode select {
+    background: #1a1a1a;
+    color: #f0f0f0;
+    border-color: #2e2e2e;
+}
+
+/* Inline search inputs inside admin */
+html.dark-mode input[type="text"],
+html.dark-mode input[type="email"],
+html.dark-mode input[type="number"],
+html.dark-mode input[type="url"],
+html.dark-mode input[type="password"],
+html.dark-mode textarea {
+    background: #111;
+    color: #f0f0f0;
+    border-color: #2e2e2e;
+}
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+    color: #555;
+}
+
+/* Generic text in dark panels */
+html.dark-mode [style*="color:var(--mid)"] {
+    color: #888 !important;
+}
+html.dark-mode [style*="color: var(--mid)"] {
+    color: #888 !important;
+}
+
+/* Image preview placeholder */
+html.dark-mode #previewPlaceholder {
+    color: #555;
+}
+
+/* Border separators */
+html.dark-mode [style*="border-top:2px solid var(--dark)"],
+html.dark-mode [style*="border-top: 2px solid var(--dark)"] {
+    border-top-color: #f0f0f0 !important;
+}
+html.dark-mode [style*="border-bottom:1px solid var(--border)"],
+html.dark-mode [style*="border-bottom: 1px solid var(--border)"] {
+    border-bottom-color: #2a2a2a !important;
+}
+html.dark-mode [style*="border-top:1px solid var(--border)"],
+html.dark-mode [style*="border-top: 1px solid var(--border)"] {
+    border-top-color: #2a2a2a !important;
+}
+
+/* ============================================================
+   NAVBAR — label fix for lang switcher button on mobile
+   ============================================================ */
+@media (max-width: 640px) {
+    #langCurrentLabel { display: none; }
+}
+
+/* Empty state icon — dark mode */
+html.dark-mode .empty-state-icon {
+    background: #222;
+}
+html.dark-mode .empty-state-icon i {
+    color: #555;
+}
+
+/* ---- FOOTER — keep dark in both modes ---- */
+html.dark-mode .site-footer {
+    background: #111111;
+    color: white;
+}
+html.dark-mode .footer-logo,
+html.dark-mode .footer-logo .logo {
+    color: #f0f0f0;
+}
+html.dark-mode .footer-brand p {
+    color: rgba(255,255,255,0.5);
+}
+html.dark-mode .footer-socials a {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+html.dark-mode .footer-socials a:hover {
+    background: var(--primary);
+}
+html.dark-mode .footer-col h4 {
+    color: white;
+}
+html.dark-mode .footer-col ul li a {
+    color: rgba(255,255,255,0.5);
+}
+html.dark-mode .footer-col ul li a:hover {
+    color: var(--primary);
+}
+html.dark-mode .footer-col p {
+    color: rgba(255,255,255,0.5);
+}
+html.dark-mode .newsletter-form input {
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    color: white;
+}
+html.dark-mode .newsletter-form input::placeholder {
+    color: rgba(255,255,255,0.35);
+}
+html.dark-mode .newsletter-form button {
+    background: var(--primary);
+    color: white;
+}
+html.dark-mode .footer-bottom {
+    color: rgba(255,255,255,0.4);
+}
+html.dark-mode .footer-grid {
+    border-bottom-color: rgba(255,255,255,0.1);
+}
