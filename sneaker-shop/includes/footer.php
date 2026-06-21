@@ -39,7 +39,6 @@
                     <li><a href="<?= SITE_URL ?>/shop.php?category=Running"    data-i18n="cat.running">Running</a></li>
                     <li><a href="<?= SITE_URL ?>/shop.php?category=Lifestyle"   data-i18n="cat.lifestyle">Lifestyle</a></li>
                     <li><a href="<?= SITE_URL ?>/shop.php?category=Basketball"  data-i18n="cat.basketball">Basketball</a></li>
-                    <li><a href="<?= SITE_URL ?>/shop.php?category=Retro"       data-i18n="cat.retro">Retro</a></li>
                 </ul>
             </div>
 

@@ -74,7 +74,7 @@ if (!empty($_SESSION['cart'])) {
         }
     }
 }
-$shipping   = $cartTotal >= 100 ? 0 : 9.99;
+$shipping   = $cartTotal >= 300 ? 0 : 30;
 $orderTotal = $cartTotal + $shipping;
 
 include 'includes/header.php';
@@ -112,7 +112,7 @@ include 'includes/header.php';
         <?php else: ?>
         <div class="cart-grid">
             <div>
-                <form method="POST" action="cart.php">
+                <form method="POST" action="cart.php" id="cartUpdateForm">
                     <div class="cart-table-wrapper">
                         <table class="cart-table">
                             <thead>
@@ -129,7 +129,7 @@ include 'includes/header.php';
                                 <tr>
                                     <td>
                                         <div style="display:flex;align-items:center;gap:16px;">
-                                            <img src="<?= htmlspecialchars($item['image']) ?>" alt="" class="cart-item-img">
+                                            <img src="<?= htmlspecialchars(getPrimaryImage($item['image'])) ?>" alt="" class="cart-item-img">
                                             <div>
                                                 <div class="cart-item-name">
                                                     <a href="product.php?id=<?= $item['id'] ?>" style="color:inherit;"><?= htmlspecialchars($item['name']) ?></a>
@@ -186,9 +186,9 @@ include 'includes/header.php';
                         ? '<span style="color:#4ade80;" data-i18n="cart.free">Free</span>'
                         : formatPrice($shipping) ?></span>
                 </div>
-                <?php if ($cartTotal < 100): ?>
+                <?php if ($cartTotal < 300): ?>
                 <div style="font-size:12px;color:rgba(255,255,255,0.5);padding:8px 0;">
-                    <?= formatPrice(100 - $cartTotal) ?> <span data-i18n="cart.free-ship-hint">more for free shipping!</span>
+                    <?= formatPrice(300 - $cartTotal) ?> <span data-i18n="cart.free-ship-hint">more for free shipping!</span>
                 </div>
                 <?php endif; ?>
                 <div class="summary-row total">
@@ -218,6 +218,26 @@ include 'includes/header.php';
         <?php endif; ?>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('cartUpdateForm');
+    if (!form) return;
+    const submitButton = form.querySelector('button[name="update_cart"]');
+    let timer;
+    const updateCart = function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            // requestSubmit keeps the update_cart button name in the POST data.
+            form.requestSubmit(submitButton);
+        }, 450);
+    };
+    form.querySelectorAll('.cart-qty-input').forEach(function (input) {
+        input.addEventListener('input', updateCart);
+        input.addEventListener('change', updateCart);
+    });
+});
+</script>
 
 <?php if (!isLoggedIn()): ?>
 

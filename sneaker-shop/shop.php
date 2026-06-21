@@ -5,7 +5,7 @@ $pageTitle = 'Shop';
 $category = isset($_GET['category']) ? sanitize($conn, $_GET['category']) : '';
 $sort     = isset($_GET['sort'])     ? $_GET['sort']                       : 'newest';
 $search   = isset($_GET['search'])   ? sanitize($conn, $_GET['search'])    : '';
-$maxPrice = isset($_GET['max_price'])? (int)$_GET['max_price']             : 300;
+$maxPrice = isset($_GET['max_price']) ? max(50, min(500, (int)$_GET['max_price'])) : 500;
 
 $where = ["stock > 0"]; $params = []; $types = '';
 if ($category) { $where[] = "category = ?"; $params[] = $category; $types .= 's'; }
@@ -86,7 +86,7 @@ include 'includes/header.php';
                 <div class="filter-block">
                     <div class="filter-title" data-i18n="shop.max-price">Max Price</div>
                     <div class="filter-price">
-                        <input type="range" id="priceRange" name="max_price" min="50" max="300" step="10"
+                        <input type="range" id="priceRange" name="max_price" min="50" max="500" step="10"
                             value="<?= $maxPrice ?>"
                             oninput="document.getElementById('priceDisplay').textContent='DH 0 - DH '+this.value">
                         <div class="price-display" id="priceDisplay">DH 0 - DH <?= $maxPrice ?></div>
@@ -140,7 +140,7 @@ include 'includes/header.php';
                 <?php while($p = $products->fetch_assoc()): ?>
                 <div class="product-card">
                     <div class="product-card-img">
-                        <img src="<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>" loading="lazy">
+                        <img src="<?= htmlspecialchars(getPrimaryImage($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>" loading="lazy">
                         <span class="product-badge"><?= htmlspecialchars($p['category']) ?></span>
                         <div class="product-actions">
                             <a href="product.php?id=<?= $p['id'] ?>" class="product-action-btn" title="Quick view">

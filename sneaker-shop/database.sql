@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(200) NOT NULL,
     price DECIMAL(10,2) NOT NULL,
-    image VARCHAR(255) NOT NULL,
+    image TEXT NOT NULL,
     description TEXT,
     category VARCHAR(100) DEFAULT 'Sneakers',
     stock INT DEFAULT 50,

@@ -49,7 +49,10 @@ function sanitize($conn, $str) {
 
 function getCartCount() {
     if (isset($_SESSION['cart']) && is_array($_SESSION['cart'])) {
-        return array_sum($_SESSION['cart']);
+        return array_sum(array_map(function ($item) {
+            // Product pages store cart entries as arrays so size and color travel with the item.
+            return is_array($item) ? (int)($item['qty'] ?? 0) : (int)$item;
+        }, $_SESSION['cart']));
     }
     return 0;
 }
@@ -72,5 +75,9 @@ function getCartTotal($conn) {
 
 function formatPrice($price) {
     return 'DH ' . number_format($price, 2);
+}
+
+function getPrimaryImage($images) {
+    return trim(explode(',', (string)$images)[0] ?? '');
 }
 ?>

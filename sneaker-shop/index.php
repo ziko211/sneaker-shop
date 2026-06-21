@@ -64,7 +64,7 @@ include 'includes/header.php';
                 </div>
                 <div class="feature-text">
                     <h4 data-i18n="feat.shipping.title">Free Shipping</h4>
-                    <p data-i18n="feat.shipping.desc">On all orders over DH 100</p>
+                    <p data-i18n="feat.shipping.desc">On all orders over DH 300</p>
                 </div>
             </div>
 
@@ -135,12 +135,12 @@ include 'includes/header.php';
                 <div class="category-count" data-i18n="cat.court">Court ready</div>
             </a>
 
-            <a href="shop.php?category=Retro" class="category-card">
+            <a href="shop.php?category=Football" class="category-card">
                 <div class="category-icon">
-                    <i class="fa-solid fa-award"></i>
+                    <i class="fa-solid fa-futbol"></i>
                 </div>
-                <div class="category-name" data-i18n="cat.retro">Retro</div>
-                <div class="category-count" data-i18n="cat.classic">Classic styles</div>
+                <div class="category-name">Football</div>
+                <div class="category-count">Pitch ready</div>
             </a>
 
         </div>
@@ -160,7 +160,7 @@ include 'includes/header.php';
             <?php while ($p = $featured->fetch_assoc()): ?>
                 <div class="product-card">
                     <div class="product-card-img">
-                        <img src="<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>"
+                        <img src="<?= htmlspecialchars(getPrimaryImage($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>"
                             loading="lazy">
                         <span class="product-badge" style="font-size:10px;">New</span>
                         <div class="product-actions">
@@ -220,7 +220,7 @@ include 'includes/header.php';
                 ?>
                 <div class="product-card">
                     <div class="product-card-img">
-                        <img src="<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>"
+                        <img src="<?= htmlspecialchars(getPrimaryImage($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>"
                             loading="lazy">
                         <span class="product-badge" style="background:#111">Fresh</span>
                         <div class="product-actions">

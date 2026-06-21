@@ -166,7 +166,7 @@ include 'includes/admin_layout.php';
                 <?php while($p = $products->fetch_assoc()): ?>
                 <tr>
                     <td style="font-weight:700;color:var(--mid);">#<?= $p['id'] ?></td>
-                    <td><img src="<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>"></td>
+                    <td><img src="<?= htmlspecialchars(getPrimaryImage($p['image'])) ?>" alt="<?= htmlspecialchars($p['name']) ?>"></td>
                     <td>
                         <div style="font-weight:600;"><?= htmlspecialchars($p['name']) ?></div>
                         <div style="font-size:12px;color:var(--mid);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?= htmlspecialchars($p['description']) ?></div>

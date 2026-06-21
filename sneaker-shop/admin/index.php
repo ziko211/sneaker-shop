@@ -315,7 +315,7 @@ include 'includes/admin_layout.php';
             <div style="padding:0 16px;">
                 <?php while($p = $recentProducts->fetch_assoc()): ?>
                 <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--off-white);">
-                    <img src="<?= htmlspecialchars($p['image']) ?>" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+                    <img src="<?= htmlspecialchars(getPrimaryImage($p['image'])) ?>" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0;">
                     <div style="flex:1;min-width:0;">
                         <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?= htmlspecialchars($p['name']) ?></div>
                         <div style="font-size:12px;color:var(--primary);font-weight:700;">DH <?= number_format($p['price'],2) ?></div>

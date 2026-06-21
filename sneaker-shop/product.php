@@ -16,7 +16,6 @@ if (!$product) {
 $pageTitle = $product['name'];
 
 $sizes  = array_values(array_filter(array_map('trim', explode(',', $product['sizes']  ?? ''))));
-$colors = array_values(array_filter(array_map('trim', explode(',', $product['colors'] ?? ''))));
 
 function colorToCSS($name) {
     $map = [
@@ -40,10 +39,6 @@ if (isset($_POST['add_to_cart'])) {
     $color = trim($_POST['color'] ?? '');
     if (!empty($sizes) && empty($size)) {
         $_SESSION['flash'] = ['type' => 'error', 'msg' => 'Please select a size.'];
-        redirect(SITE_URL . '/product.php?id=' . $id);
-    }
-    if (!empty($colors) && empty($color)) {
-        $_SESSION['flash'] = ['type' => 'error', 'msg' => 'Please select a color.'];
         redirect(SITE_URL . '/product.php?id=' . $id);
     }
     $qty     = max(1, min(99, (int)($_POST['quantity'] ?? 1)));
@@ -91,22 +86,26 @@ include 'includes/header.php';
         <div class="product-detail-grid">
             <!-- Gallery -->
             <div class="product-detail-gallery">
+                <?php
+                $images = array_values(array_filter(array_map('trim', explode(',', $product['image']))));
+                $firstImage = $images[0] ?? '';
+                ?>
                 <img
-                    src="<?= htmlspecialchars($product['image']) ?>"
+                    src="<?= htmlspecialchars($firstImage) ?>"
                     alt="<?= htmlspecialchars($product['name']) ?>"
                     class="product-main-img"
                     id="mainImage"
                 >
                 <!-- Thumbnail strip -->
                 <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-                    <?php for($i=0;$i<3;$i++): ?>
-                    <img src="<?= htmlspecialchars($product['image']) ?>"
-                        alt="Thumbnail"
-                        style="width:80px;height:80px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:<?= $i===0?1:0.6 ?>;border:<?= $i===0?'2px solid var(--primary)':'2px solid transparent' ?>;transition:all 0.2s;"
-                        onclick="document.getElementById('mainImage').src=this.src; document.querySelectorAll('.thumb-btn').forEach(t=>t.style.opacity='0.6'); this.style.opacity='1';"
+                    <?php foreach($images as $index => $image): ?>
+                    <img src="<?= htmlspecialchars($image) ?>"
+                        alt="<?= htmlspecialchars($product['name']) ?> view <?= $index + 1 ?>"
+                        style="width:80px;height:80px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:<?= $index===0?1:0.6 ?>;border:<?= $index===0?'2px solid var(--primary)':'2px solid transparent' ?>;transition:all 0.2s;"
+                        onclick="document.getElementById('mainImage').src=this.src; document.querySelectorAll('.thumb-btn').forEach(t=>t.style.opacity='0.6'); this.style.opacity='1'; this.style.borderColor='var(--primary)';"
                         class="thumb-btn"
                     >
-                    <?php endfor; ?>
+                    <?php endforeach; ?>
                 </div>
             </div>
 
@@ -143,19 +142,6 @@ include 'includes/header.php';
                     </div>
                     <?php endif; ?>
 
-                    <?php if (!empty($colors)): ?>
-                    <div class="color-selector">
-                        <span class="selector-label">Color: <span id="selectedColorLabel">select one</span></span>
-                        <input type="hidden" name="color" id="colorInput" value="">
-                        <div class="color-options">
-                            <?php foreach($colors as $c): ?>
-                            <div class="color-swatch" data-color="<?= htmlspecialchars($c) ?>"
-                                 style="background:<?= colorToCSS($c) ?>;"
-                                 title="<?= htmlspecialchars($c) ?>"></div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                    <?php endif; ?>
 
                     <div class="qty-selector">
                         <label>Qty:</label>
@@ -209,7 +195,7 @@ include 'includes/header.php';
                 <?php while($rp = $related->fetch_assoc()): ?>
                 <div class="product-card">
                     <div class="product-card-img">
-                        <img src="<?= htmlspecialchars($rp['image']) ?>" alt="<?= htmlspecialchars($rp['name']) ?>" loading="lazy">
+                        <img src="<?= htmlspecialchars(getPrimaryImage($rp['image'])) ?>" alt="<?= htmlspecialchars($rp['name']) ?>" loading="lazy">
                         <span class="product-badge"><?= htmlspecialchars($rp['category']) ?></span>
                     </div>
                     <div class="product-card-body">

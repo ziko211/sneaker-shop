@@ -20,7 +20,7 @@ foreach ($_SESSION['cart'] as $cartKey => $entry) {
         $cartItems[] = $p; $cartTotal += $p['line_total'];
     }
 }
-$shipping = $cartTotal >= 100 ? 0 : 9.99;
+$shipping = $cartTotal >= 300 ? 0 : 30;
 $orderTotal = $cartTotal + $shipping;
 
 $errors = []; $success = false;
@@ -219,7 +219,7 @@ include 'includes/header.php';
                     <div class="order-review-list">
                         <?php foreach($cartItems as $item): ?>
                         <div class="order-review-item">
-                            <img src="<?= htmlspecialchars($item['image']) ?>" alt="" class="order-review-img">
+                            <img src="<?= htmlspecialchars(getPrimaryImage($item['image'])) ?>" alt="" class="order-review-img">
                             <div>
                                 <div class="order-review-name"><?= htmlspecialchars($item['name']) ?></div>
                                 <div class="order-review-qty">

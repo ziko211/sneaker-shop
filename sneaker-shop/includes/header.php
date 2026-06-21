@@ -32,7 +32,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 <div class="top-bar">
     <div class="container">
         <div class="top-bar-left">
-            <span data-i18n="topbar.shipping">Free shipping on orders over DH 100</span>
+            <span data-i18n="topbar.shipping">Free shipping on orders over DH 300</span>
         </div>
         <div class="top-bar-right">
             <?php if (isLoggedIn()): ?>
